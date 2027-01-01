@@ -1,0 +1,26 @@
+[
+  {
+    "name": "canonical-key-sort",
+    "tips": ["TIP-1"],
+    "input": {"kind": "claim", "v": 1, "author": "x"},
+    "canonical": "{\"author\":\"x\",\"kind\":\"claim\",\"v\":1}"
+  },
+  {
+    "name": "canonical-unicode-key-sort",
+    "tips": ["TIP-1"],
+    "input": {"é": "e", "e": "plain"},
+    "canonical": "{\"e\":\"plain\",\"é\":\"e\"}"
+  },
+  {
+    "name": "canonical-numbers",
+    "tips": ["TIP-1"],
+    "input": {"a": 4.5, "b": 1e30, "c": 1e-7},
+    "canonical": "{\"a\":4.5,\"b\":1e+30,\"c\":1e-7}"
+  },
+  {
+    "name": "canonical-string-escaping",
+    "tips": ["TIP-1"],
+    "input": ["€", "\r"],
+    "canonical": "[\"€\",\"\\r\"]"
+  }
+]
