@@ -5,15 +5,9 @@ import { dirname, join } from 'node:path';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
-const SMALL_ORDER = new Set([
-  '0000000000000000000000000000000000000000000000000000000000000000',
-  '0100000000000000000000000000000000000000000000000000000000000000',
-  'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
-  'edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
-  'eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
-  'e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800',
-  '5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157',
-]);
+const P = (1n << 255n) - 19n;
+const D = 37095705934669439343138083508754565189542113879843219016388785533085940283555n;
+const SQRT_M1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752n;
 const L = 0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3edn;
 const HEX64 = /^[0-9a-f]{64}$/;
 const HEX128 = /^[0-9a-f]{128}$/;
@@ -130,6 +124,7 @@ class Parser {
     const match = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(this.text.slice(this.index));
     if (!match) throw new VectorError('invalid_json');
     this.index += match[0].length;
+    if (/[.eE]/.test(match[0])) throw new VectorError('number_non_integer_notation');
     return Number(match[0]);
   }
 
@@ -152,7 +147,7 @@ class Parser {
 
   object() {
     this.index++;
-    const out = {};
+    const out = Object.create(null);
     const keys = new Set();
     this.skip();
     if (this.text[this.index] === '}') {
@@ -287,16 +282,84 @@ function validateExt(record) {
   }
 }
 
+function mod(value) {
+  return ((value % P) + P) % P;
+}
+
+function modPow(base, exponent) {
+  let result = 1n;
+  let current = mod(base);
+  let power = exponent;
+  while (power > 0n) {
+    if (power & 1n) result = (result * current) % P;
+    current = (current * current) % P;
+    power >>= 1n;
+  }
+  return result;
+}
+
+function modInv(value) {
+  return modPow(value, P - 2n);
+}
+
+function decodePoint(hex) {
+  const bytes = bytesFromHex(hex);
+  if (bytes.length !== 32) return null;
+  const sign = (bytes[31] >> 7) & 1;
+  bytes[31] &= 0x7f;
+  let y = 0n;
+  for (let index = 31; index >= 0; index--) y = (y << 8n) | BigInt(bytes[index]);
+  if (y >= P) return null;
+  if (sign === 1 && y === 1n) return null;
+  const y2 = (y * y) % P;
+  const u = mod(y2 - 1n);
+  const v = mod(D * y2 + 1n);
+  if (v === 0n) return null;
+  const v3 = modPow(v, 3n);
+  const v7 = modPow(v, 7n);
+  let x = (u * v3) % P;
+  x = (x * modPow((u * v7) % P, (P - 5n) / 8n)) % P;
+  const vx2 = mod(v * x * x);
+  if (vx2 !== u) {
+    if (vx2 === mod(-u)) {
+      x = (x * SQRT_M1) % P;
+    } else {
+      return null;
+    }
+  }
+  if (x === 0n && sign === 1) return null;
+  if ((x & 1n) !== BigInt(sign)) x = mod(-x);
+  return { x, y };
+}
+
+function doublePoint(point) {
+  const xx = (point.x * point.x) % P;
+  const yy = (point.y * point.y) % P;
+  const dxy2 = mod(D * xx * yy);
+  const x = mod((2n * point.x * point.y) * modInv(mod(1n + dxy2)));
+  const y = mod((xx + yy) * modInv(mod(1n - dxy2)));
+  return { x, y };
+}
+
+function isTorsionPoint(point) {
+  let current = point;
+  for (let index = 0; index < 3; index++) current = doublePoint(current);
+  return current.x === 0n && current.y === 1n;
+}
+
 function verifySignature(record, canonical) {
-  const pubHex = record.author;
+  const pubPoint = decodePoint(record.author);
+  if (pubPoint === null) throw new VectorError('public_key_noncanonical');
+  if (isTorsionPoint(pubPoint)) throw new VectorError('public_key_small_order');
   const sigBuf = bytesFromHex(record.sig);
-  const rHex = sigBuf.subarray(0, 32).toString('hex');
-  if (SMALL_ORDER.has(pubHex) || SMALL_ORDER.has(rHex)) throw new VectorError('signature_small_order');
+  const rPoint = decodePoint(sigBuf.subarray(0, 32).toString('hex'));
+  if (rPoint === null) throw new VectorError('signature_r_noncanonical');
+  if (isTorsionPoint(rPoint)) throw new VectorError('signature_r_small_order');
   let s = 0n;
   for (let index = 31; index >= 0; index--) s = (s << 8n) | BigInt(sigBuf[32 + index]);
   if (s >= L) throw new VectorError('signature_invalid');
   try {
-    const der = Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), bytesFromHex(pubHex)]);
+    const der = Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), bytesFromHex(record.author)]);
     const key = createPublicKey({ key: der, format: 'der', type: 'spki' });
     const message = Buffer.concat([Buffer.from('tip:v1\n', 'utf8'), canonical]);
     return cryptoVerify(null, message, key, sigBuf);
@@ -399,11 +462,8 @@ function simulate(state, request) {
     try {
       record = new Parser(rawBody).parse();
     } catch (error) {
-      if (error instanceof VectorError) {
-        if (['duplicate_key', 'invalid_surrogate'].includes(error.reason)) throw error;
-        throw new VectorError('invalid_json');
-      }
-      throw error;
+      if (error instanceof VectorError) throw error;
+      throw new VectorError('invalid_json');
     }
     validateRecord(record, state);
     const existing = state.records.find((entry) => entry.record.id === record.id);

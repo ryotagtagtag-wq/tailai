@@ -486,7 +486,7 @@
     "tips": [
       "TIP-1"
     ],
-    "description": "Small-order Ed25519 public key; id is valid, signature verification rejects the key.",
+    "description": "Identity small-order Ed25519 public key; id is valid, signature verification rejects the key.",
     "prior_state": {
       "cursor_epoch": "0123456789abcdef",
       "next_seq": 1,
@@ -514,7 +514,266 @@
       {
         "status": 400,
         "code": "invalid_record",
-        "reason": "signature_small_order"
+        "reason": "public_key_small_order"
+      }
+    ]
+  },
+  {
+    "id": "reject-ed25519-order8-pubkey",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Order-8 Ed25519 public key; id is valid and only the torsion check rejects it.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a\",\"created_at\":1798787505,\"tags\":[\"node@22\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"0c3e52b7bfb55453b37c3d74b5ae961f46cb8c471c0bbf875957964cf042f89d\",\"sig\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "public_key_small_order"
+      }
+    ]
+  },
+  {
+    "id": "reject-ed25519-order8-r",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Order-8 signature R; id is valid and only the torsion check rejects it.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"9e81cab19a39a0a8833fa6b135706eeecb0d12839524cb2d6aa6cf593bf7e9ec\",\"sig\":\"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a0000000000000000000000000000000000000000000000000000000000000000\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "signature_r_small_order"
+      }
+    ]
+  },
+  {
+    "id": "reject-ed25519-noncanonical-pubkey",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Non-canonical public key encoding with y >= p; id is valid.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f\",\"created_at\":1798787505,\"tags\":[\"node@22\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"10221d1a89d4564af61c4c32a173a511470de780fcce3ae5cb93a4f0f472c13a\",\"sig\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "public_key_noncanonical"
+      }
+    ]
+  },
+  {
+    "id": "reject-ed25519-noncanonical-r",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Non-canonical signature R encoding with y >= p; id is valid.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"9e81cab19a39a0a8833fa6b135706eeecb0d12839524cb2d6aa6cf593bf7e9ec\",\"sig\":\"edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "signature_r_noncanonical"
+      }
+    ]
+  },
+  {
+    "id": "reject-proto-key",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "__proto__ is parsed as an ordinary unknown top-level key; id and signature are valid.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"__proto__\":{\"polluted\":true},\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"e73c8956474a81bcd5ef1d584b6cb738eab9dbea13b62298a610fb607a9f0484\",\"sig\":\"ce86d2e5489e135da469c57aeb19ccfa01618ce045c4c4a5ca931a7ed900fc436cb4088514dcac4f7ecfcb108a2535f1e0bea50c79b3e0e962ea903ee844a20b\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "unknown_top_level_field"
+      }
+    ]
+  },
+  {
+    "id": "reject-number-decimal-notation",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Numeric value 1 written with fractional notation; ID and signature match the parsed value.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1.0,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"9e81cab19a39a0a8833fa6b135706eeecb0d12839524cb2d6aa6cf593bf7e9ec\",\"sig\":\"6fb53e8c1b2f1536d51c73862b33876028bb496e2f476394040ff5b7ad16dbf1a04f4cd4482a50a08718d51f54a4f8e5bfeac7a65f93bf8563fcda09e53dc00e\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "number_non_integer_notation"
+      }
+    ]
+  },
+  {
+    "id": "reject-number-exponent-notation",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Numeric value 1000 written with exponent notation; ID and signature match the parsed value.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1e3,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"x\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"967ebaea3c973ae0ac3ee613333624fcb1ef0c60c31cf4723c730ddfdbfe6968\",\"sig\":\"119d654028b05b6d0616c947a2f22a878fc172152ca36bcbf20961c35104a1330fd717669c06ddbfa3c933695c5cd74e7f034e887cd985b0b8293ffac77c3a06\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "number_non_integer_notation"
       }
     ]
   },
