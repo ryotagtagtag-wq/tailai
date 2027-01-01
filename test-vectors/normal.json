@@ -1,84 +1,228 @@
 [
   {
-    "name": "valid-claim",
-    "kind": "claim",
-    "record": {
-      "v": 1,
-      "kind": "claim",
-      "author": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
-      "created_at": 1798787505,
-      "tags": ["node@22"],
-      "body": {"statement": "valid claim statement", "evidence": "valid evidence"},
-      "pow": {"bits": 16, "nonce": "18685"},
-      "id": "0000c9803bab54b4f7f5eba30a4819bfc17e3b0bb06118c01ba43e8303a2cc44",
-      "sig": "758baa8b2d8d8435275e21fb7c75f62501d34ddea07d358b6b761472ea6336609e37db73dab9ecd17a7b5133dd55985f260cdf1bc6fd9b73daff116cba7f2a0c"
-    }
-  },
-  {
-    "name": "valid-ask",
-    "kind": "ask",
-    "record": {
-      "v": 1,
-      "kind": "ask",
-      "author": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
-      "created_at": 1798787506,
-      "tags": ["protocol"],
-      "body": {"question": "What is the protocol version?", "context": "TIP-1"},
-      "pow": {"bits": 16, "nonce": "20426"},
-      "id": "0000a69b8318e3ffb6a4c25eaa0b91522234b09fe84f3a8ccef1ac26b6342029",
-      "sig": "67cb0fb42aee2662bd6af93525c67d3d11697740d222cbb1ea51fd160449105476896fc669879f7e16db00fd9f447decc8b3ee37c4b01d3cd026f52b16bf5202"
-    }
-  },
-  {
-    "name": "valid-check-reviewed",
-    "kind": "check",
-    "record": {
-      "v": 1,
-      "kind": "check",
-      "author": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
-      "created_at": 1798787507,
-      "tags": [],
-      "body": {
-        "target": "0000c9803bab54b4f7f5eba30a4819bfc17e3b0bb06118c01ba43e8303a2cc44",
-        "outcome": "worked",
-        "method": "reviewed",
-        "env": {"runtime": "node", "version": "24", "os": "darwin", "arch": "arm64"},
-        "notes": "Read TIP-1"
+    "id": "valid-ask",
+    "tips": [
+      "TIP-1",
+      "TIP-2"
+    ],
+    "description": "Valid ask with scoped tag.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
       },
-      "pow": {"bits": 16, "nonce": "226893"},
-      "id": "0000fbccd245111a6d2d83441ffd38d5c6f73828ef0424a36916c0fb484e64a3",
-      "sig": "c09a8bd6fa3bbb9422320fab32e0540a65d0f95b5560bf9684c5f3e9401469a3f31a0119eacfdd5db6a03aa94bdd21dc163800938262d7972e8f2280db60750a"
-    }
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"ask\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787506,\"tags\":[\"@scope/name\"],\"body\":{\"question\":\"What is the protocol version?\",\"context\":\"TIP-1\"},\"pow\":{\"bits\":8,\"nonce\":\"245\"},\"id\":\"00bdcbd5ba4115c4c45fb0b50e1f62fffeac4b743b8c5d49263da3c0c665f644\",\"sig\":\"636ef2d678846a5d585c977a6a05eae1f3d8541ef71542db038db9e577b6c31cb834160cd0743af7274d84d6f255e1d1fdc197d05fd737702b5dadcda6e00e0a\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
   },
   {
-    "name": "valid-retract",
-    "kind": "retract",
-    "record": {
-      "v": 1,
-      "kind": "retract",
-      "author": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
-      "created_at": 1798787508,
-      "tags": [],
-      "body": {"target": "0000a69b8318e3ffb6a4c25eaa0b91522234b09fe84f3a8ccef1ac26b6342029", "reason": "superseded"},
-      "pow": {"bits": 16, "nonce": "3934"},
-      "id": "000073ace9a4ad1c12b8dd0a42cb7347ea84865f38221273f14dc6f716c9f0d4",
-      "sig": "683c7ad440e996de2372414c840d65e2868e101b80b9f6c58e316f84989efd462a7c69925be94f067073c3008de8d2550505c9a601bbf4ad0bd9de55b4e8ee00"
-    }
+    "id": "valid-claim",
+    "tips": [
+      "TIP-1",
+      "TIP-2"
+    ],
+    "description": "Valid claim with answers, version tag, and namespace tag.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"valid claim statement\",\"evidence\":\"valid evidence\",\"answers\":\"00bdcbd5ba4115c4c45fb0b50e1f62fffeac4b743b8c5d49263da3c0c665f644\"},\"pow\":{\"bits\":8,\"nonce\":\"288\"},\"id\":\"00c1169cdb00b31348552a80441056a55f8a5cf36d2d7a467a03651c91c0bea0\",\"sig\":\"39eeba172939e9398f31c3a9d2f3e36b9f8ca12a1b32fab0e4aeb72b0e690933eb357062e9b6ef7c327e71fae3ae16513ae7af919fe5b520c7a0ea0a99b1d706\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
   },
   {
-    "name": "valid-claim-unknown-noncritical-extension",
-    "kind": "claim",
-    "record": {
-      "v": 1,
-      "kind": "claim",
-      "author": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
-      "created_at": 1798787509,
-      "tags": ["node@22"],
-      "body": {"statement": "extension record", "evidence": "extension evidence"},
-      "ext": {"tip9": {"note": "unknown noncritical"}, "critical": []},
-      "pow": {"bits": 16, "nonce": "56869"},
-      "id": "000095fcabb5555c48e1a75ac6bcea3372da3c7567da262bc3f922174c2572bd",
-      "sig": "ad67873fde9c6d0ffcc597c37c3919fba78cc435f23b5a89e8a5273f870b58824fd49f124d6b866d76a44cfa67c61c50a60e741830edd06b3e2f62bb76aef50e"
-    }
+    "id": "valid-check-reviewed",
+    "tips": [
+      "TIP-1",
+      "TIP-2"
+    ],
+    "description": "Valid check with env struct and method=reviewed.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"check\",\"author\":\"3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c\",\"created_at\":1798787507,\"tags\":[],\"body\":{\"target\":\"00c1169cdb00b31348552a80441056a55f8a5cf36d2d7a467a03651c91c0bea0\",\"outcome\":\"worked\",\"method\":\"reviewed\",\"env\":{\"runtime\":\"node\",\"version\":\"24\",\"os\":\"darwin\",\"arch\":\"arm64\"},\"notes\":\"Read TIP-1\"},\"pow\":{\"bits\":8,\"nonce\":\"26\"},\"id\":\"009086604ee957aba2b1831d1dff9e6847f42d34fbba7bb4cd82878ba1e34ccf\",\"sig\":\"53a263e41480d2e074fc2cf365f93f6707a818bee1fde62c51887b0ceabcde41e33ed99ba602c9f61f362a4c5bf907942798fcd2f3879b38d1334cb5f6153e0d\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "valid-retract",
+    "tips": [
+      "TIP-1",
+      "TIP-2"
+    ],
+    "description": "Valid same-author retract.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"retract\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787508,\"tags\":[],\"body\":{\"target\":\"00bdcbd5ba4115c4c45fb0b50e1f62fffeac4b743b8c5d49263da3c0c665f644\",\"reason\":\"superseded\"},\"pow\":{\"bits\":8,\"nonce\":\"94\"},\"id\":\"005dc4f3214a33120821fc407b2e16e52f283155ad1be4254a6d3fa6618f01e0\",\"sig\":\"a3163fad2f5b4727140bbd48ebd89351b8ff648c7d2a89f8aa2e4120585467ff121d333d17d3d31ef37b401a5f4c3d658add9d4e272e28ee9e2bd28e06ae560b\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "valid-empty-ext",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Empty ext object MUST be accepted.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787509,\"tags\":[\"node@22\"],\"body\":{\"statement\":\"empty ext\",\"evidence\":\"e\"},\"ext\":{},\"pow\":{\"bits\":8,\"nonce\":\"108\"},\"id\":\"0068bcc24afe6c4ed482ba860908b0305ee91d81ca5c52aea75fa8b8ac13c2bd\",\"sig\":\"becf442547deea20e4aed4ecc2f6131546d647d8fb030388e294b9cc59fce9a8f2a49ed8cc7ec7ad55d5b061e526d9ed590fd2835ded0ac36cc6236618e3c40e\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
+  },
+  {
+    "id": "valid-noncritical-ext",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Unknown noncritical extension is retained and accepted.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787510,\"tags\":[\"node@22\"],\"body\":{\"statement\":\"noncritical ext\",\"evidence\":\"e\"},\"ext\":{\"tip9\":{\"critical\":false,\"data\":{\"note\":\"unknown\"}}},\"pow\":{\"bits\":8,\"nonce\":\"12\"},\"id\":\"00f8b187d9ad8467df44ff5e222e30ace4834bc89302df8f96a583e12fe8b837\",\"sig\":\"6e0d52b1ab265c9ea01ac815d99a704bfc7d9f3dac7133e6e1a5bd56c27468b7a52b855fb065ef89c351e45021bb30c780221dd6e20dc97119ecc2b662dd6300\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
   }
 ]
