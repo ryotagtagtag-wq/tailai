@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
+const MAX_JSON_DEPTH = 64;
 const P = (1n << 255n) - 19n;
 const D = 37095705934669439343138083508754565189542113879843219016388785533085940283555n;
 const SQRT_M1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752n;
@@ -52,6 +53,7 @@ class Parser {
   constructor(text) {
     this.text = text;
     this.index = 0;
+    this.depth = 0;
   }
 
   parse() {
@@ -69,8 +71,15 @@ class Parser {
   value() {
     this.skip();
     const char = this.text[this.index];
-    if (char === '{') return this.object();
-    if (char === '[') return this.array();
+    if (char === '{' || char === '[') {
+      if (this.depth >= MAX_JSON_DEPTH) throw new VectorError('nesting_too_deep');
+      this.depth++;
+      try {
+        return char === '{' ? this.object() : this.array();
+      } finally {
+        this.depth--;
+      }
+    }
     if (char === '"') return this.string();
     if (char === 't' && this.text.slice(this.index, this.index + 4) === 'true') {
       this.index += 4;

@@ -224,5 +224,78 @@
         "reason": "accepted"
       }
     ]
+  },
+  {
+    "id": "seq-starts-at-one",
+    "tips": [
+      "TIP-3"
+    ],
+    "description": "Empty relay head is epoch.0; first saved record gets sequence 1 and head becomes epoch.1.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/v1/records",
+        "query": {},
+        "headers": {}
+      },
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"claim\",\"author\":\"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a\",\"created_at\":1798787505,\"tags\":[\"node@22\",\"lib:hono\"],\"body\":{\"statement\":\"sequence test\",\"evidence\":\"e\"},\"pow\":{\"bits\":0,\"nonce\":\"0\"},\"id\":\"e0cd201653f8f45aa616c0f9b6f0355b481ccca1ca53e22a4af233133c5deaa7\",\"sig\":\"ffea8c16336d981f0195ceb87e8b3ac3bd4baef894d59cb2fd694da024294efa082c9affb52b32fbd2a897f6fb41cd78eaea02bf79ac9bb2cf00a7983c396402\"}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/records",
+        "query": {},
+        "headers": {}
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "list_ok",
+        "response": {
+          "record_ids": [],
+          "head": "0123456789abcdef.0"
+        }
+      },
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted",
+        "response": {
+          "record_id": "e0cd201653f8f45aa616c0f9b6f0355b481ccca1ca53e22a4af233133c5deaa7",
+          "seq": 1
+        }
+      },
+      {
+        "status": 200,
+        "code": null,
+        "reason": "list_ok",
+        "response": {
+          "record_ids": [
+            "e0cd201653f8f45aa616c0f9b6f0355b481ccca1ca53e22a4af233133c5deaa7"
+          ],
+          "head": "0123456789abcdef.1"
+        }
+      }
+    ]
   }
 ]
