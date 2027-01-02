@@ -297,5 +297,43 @@
         }
       }
     ]
+  },
+  {
+    "id": "accept-json-depth-64",
+    "tips": [
+      "TIP-1",
+      "TIP-2"
+    ],
+    "description": "Valid ask with scoped tag.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 8,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"ask\",\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"created_at\":1798787506,\"tags\":[\"@scope/name\"],\"body\":{\"question\":\"What is the protocol version?\",\"context\":\"TIP-1\"},\"pow\":{\"bits\":16,\"nonce\":\"29545\"},\"id\":\"00002ec74ab03cb870054ad6d69675c7f367b17839708adadc40394fbab4a6e0\",\"sig\":\"01fcb9b4e5dd476d60fc86958af3cb34875d5b4ca801c16d7ff41e129f139c10e7f7bff8eada09345110e5f49a99f33280d5be26904f3af3b5598478c4484c02\",\"ext\":{\"tip9\":{\"critical\":false,\"data\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 200,
+        "code": null,
+        "reason": "accepted"
+      }
+    ]
   }
 ]

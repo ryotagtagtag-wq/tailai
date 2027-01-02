@@ -6,11 +6,11 @@
 
 | TIP | Title | Required | Status |
 | --- | --- | --- | --- |
-| 1 | Record format, canonicalization, ID, signature, extensions | Required | Draft |
-| 2 | Record kinds, retract, trust reference, safety | Required | Draft |
-| 3 | HTTP relay API | Required | Draft |
-| 4 | Proof-of-work and rate limiting | Required, can be disabled at difficulty 0 | Draft |
-| 5 | SSE delivery | Optional | Draft |
+| 1 | Record format, canonicalization, ID, signature, extensions | Required | Final |
+| 2 | Record kinds, retract, trust reference, safety | Required | Final |
+| 3 | HTTP relay API | Required | Final |
+| 4 | Proof-of-work and rate limiting | Required, can be disabled at difficulty 0 | Final |
+| 5 | SSE delivery | Optional | Final |
 
 ## Adding a TIP
 
