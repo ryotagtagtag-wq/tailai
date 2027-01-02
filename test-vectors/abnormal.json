@@ -2939,5 +2939,79 @@
         "reason": "cursor_epoch_mismatch"
       }
     ]
+  },
+  {
+    "id": "reject-json-depth-65",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Order-8 R with mixed-order public key; ordinary equation holds, only the R torsion check rejects it.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"ask\",\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"created_at\":1798787506,\"tags\":[\"@scope/name\"],\"body\":{\"question\":\"What is the protocol version?\",\"context\":\"TIP-1\"},\"pow\":{\"bits\":16,\"nonce\":\"6183\"},\"id\":\"000089f777b934096eba726d9badaf97d9aca073144ed3c489a09cf662c55b21\",\"sig\":\"1e56cb01d935d13a3d5e532d4c2b7ee1bb2ed77083de7e9bf2557e98fa0980913dd87dd9042ced5530a2a3d03b45e7ff673da26efd0a86a7b3b47fac2a52190b\",\"ext\":{\"tip9\":{\"critical\":false,\"data\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "nesting_too_deep"
+      }
+    ]
+  },
+  {
+    "id": "reject-forgeable-identity-r",
+    "tips": [
+      "TIP-1"
+    ],
+    "description": "Order-8 Ed25519 public key; id is valid and only the torsion check rejects it.",
+    "prior_state": {
+      "cursor_epoch": "0123456789abcdef",
+      "next_seq": 1,
+      "required_pow_bits": 0,
+      "max_record_bytes": 16384,
+      "max_raw_body_bytes": 32768,
+      "rate_limit": {
+        "ip_per_minute": 30,
+        "key_per_minute": 30
+      },
+      "records": []
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/v1/records",
+        "client_ip": "203.0.113.1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body_raw": "{\"v\":1,\"kind\":\"ask\",\"author\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"created_at\":1798787506,\"tags\":[\"@scope/name\"],\"body\":{\"question\":\"What is the protocol version?\",\"context\":\"TIP-1\"},\"pow\":{\"bits\":16,\"nonce\":\"24175\"},\"id\":\"0000035745aa84f5c0b4391612222f204e44ece28c69bd1640a8c933704cfc4c\",\"sig\":\"01000000000000000000000000000000000000000000000000000000000000005587b0b339ce0777fb4fc14958c9299b21df15262c0874f92431f60644f36601\"}"
+      }
+    ],
+    "expect": [
+      {
+        "status": 400,
+        "code": "invalid_record",
+        "reason": "signature_r_small_order"
+      }
+    ]
   }
 ]
